@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Project Nganggur</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            text-align: center;
+            font-family: serif;
+            background-color: #3b9abb;
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            margin-bottom: 0px;
+            transition: opacity 0.3s;
+        }
+
+        p.deskripsi {
+            margin-top: 5px;
+            margin-bottom: 30px;
+            transition: opacity 0.3s;
+        }
+
+        .search-box {
+            padding: 12px;
+            width: 80%;
+            max-width: 400px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            margin-bottom: 20px;
+            outline: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        #semuaMenu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .kategori-box {
+            flex: 1;
+            min-width: 250px;
+            background-color: rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .judul-kategori {
+            margin-top: 0;
+            font-size: 20px;
+            background-color: rgba(0, 0, 0, 0.2);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 5px;
+        }
+
+        .daftarMenu {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .daftarMenu li {
+            background-color: transparent;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 16px;
+            border: 1px solid white;
+
+            opacity: 1;
+            max-height: 50px;
+            overflow: hidden;
+            transition: all 0.4s ease-in-out;
+            transform: scale(1);
+        }
+
+        .daftarMenu li.hilang {
+            opacity: 0;
+            max-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            margin-bottom: 0;
+            border-color: transparent;
+            transform: scale(0.8);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            z-index: 10;
+
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .area-utama {
+            position: relative;
+            z-index: 20;
+            padding: 20px;
+            border-radius: 15px;
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        body.mode-search .overlay {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        body.mode-search .area-utama {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            background-color: #2a6f87;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        body.mode-search h1,
+        body.mode-search p.deskripsi {
+            opacity: 0;
+            height: 0;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        .btn-tutup {
+            opacity: 0;
+            visibility: hidden;
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-weight: bold;
+            transition: opacity 0.3s ease;
+        }
+
+        body.mode-search .btn-tutup {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="overlay" onclick="tutupSearch()"></div>
+
+    <div class="area-utama">
+        <h1>LIST HARGA WARUNG PAK OTANG</h1>
+        <p class="deskripsi">Berikut adalah daftar harga barang yang tersedia di Warung Pak Otang.</p>
+
+        <button class="btn-tutup" onclick="tutupSearch()">Tutup Pencarian (X)</button>
+        <br>
+
+        <input type="text" id="inputPencarian" class="search-box" placeholder="Cari nama barang..." onkeyup="cariMenu()"
+            onfocus="aktifkanSearch()">
+
+        <div id="semuaMenu">
+            <div class="kategori-box">
+                <h2 class="judul-kategori">Minuman & Kopi</h2>
+                <ul class="daftarMenu">
+                    <li>Kopi Hitam - Rp 5.000</li>
+                    <li>Kopi Susu - Rp 7.000</li>
+                    <li>Es Teh Manis - Rp 4.000</li>
+                </ul>
+            </div>
+
+            <div class="kategori-box">
+                <h2 class="judul-kategori">Cemilan</h2>
+                <ul class="daftarMenu">
+                    <li>Indomie Telur - Rp 10.000</li>
+                    <li>Indomie Goreng Sosis - Rp 12.000</li>
+                    <li>Nasi Goreng Spesial - Rp 15.000</li>
+                </ul>
+            </div>
+
+            <div class="kategori-box">
+                <h2 class="judul-kategori">Sayuran</h2>
+                <ul class="daftarMenu">
+                    <li>Kerupuk Kaleng - Rp 2.000</li>
+                    <li>Kacang Goreng - Rp 3.000</li>
+                    <li>Sayur Sop - Rp 8.000</li>
+                </ul>
+            </div>
+            <div class="kategori-box">
+                <h2 class="judul-kategori">Lauk Pauk</h2>
+                <ul class="daftarMenu">
+                    <li>Kerupuk Kaleng - Rp 2.000</li>
+                    <li>Kacang Goreng - Rp 3.000</li>
+                    <li>Sayur Sop - Rp 8.000</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function cariMenu() {
+            let input = document.getElementById("inputPencarian").value.toLowerCase();
+
+            let kumpulanKategori = document.getElementsByClassName("kategori-box");
+            for (let i = 0; i < kumpulanKategori.length; i++) {
+                let kategoriBox = kumpulanKategori[i];
+                let listMenu = kategoriBox.getElementsByTagName("li");
+
+                let adaYangCocok = false;
+
+                for (let j = 0; j < listMenu.length; j++) {
+                    let teksMenu = listMenu[j].textContent.toLowerCase();
+
+                    if (teksMenu.includes(input)) {
+                        listMenu[j].classList.remove("hilang");
+                        adaYangCocok = true;
+                    } else {
+                        listMenu[j].classList.add("hilang");
+                    }
+                }
+
+                if (adaYangCocok === true) {
+                    kategoriBox.style.display = "";
+                } else {
+                    kategoriBox.style.display = "none";
+                }
+            }
+        }
+
+        function aktifkanSearch() {
+            document.body.classList.add("mode-search");
+        }
+
+        function tutupSearch() {
+            document.body.classList.remove("mode-search");
+            document.getElementById("inputPencarian").value = "";
+            cariMenu();
+        }
+    </script>
+
+</body>
+
+</html>
