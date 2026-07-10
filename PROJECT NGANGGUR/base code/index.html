@@ -144,7 +144,7 @@
         .btn-tutup {
             opacity: 0;
             visibility: hidden;
-            background-color: #ff4d4d;
+            background-color: #8f1a1a;
             color: white;
             border: none;
             padding: 8px 20px;
@@ -159,6 +159,21 @@
             opacity: 1;
             visibility: visible;
         }
+
+        .disembunyikan {
+            display: none;
+        }
+
+        body.sedang-ngetik-search .disembunyikan {
+            display: block;
+        }
+
+        .btn-tampil-banyak {
+            cursor: pointer;
+            font-weight: bold;
+            background-color: rgba(0, 0, 0, 0.2) !important;
+            border: 2px dashed white !important;
+        }
     </style>
 </head>
 
@@ -167,48 +182,218 @@
     <div class="overlay" onclick="tutupSearch()"></div>
 
     <div class="area-utama">
-        <h1>LIST HARGA WARUNG PAK OTANG</h1>
-        <p class="deskripsi">Berikut adalah daftar harga barang yang tersedia di Warung Pak Otang.</p>
+        <h1>LIST HARGA WARUNG</h1>
+        <p class="deskripsi">Berikut adalah daftar harga barang yang tersedia di Warung.</p>
 
-        <button class="btn-tutup" onclick="tutupSearch()">Tutup Pencarian (X)</button>
+        <button class="btn-tutup" onclick="tutupSearch()">Tekan Tombol Ini Untuk Keluar (X)</button>
         <br>
 
         <input type="text" id="inputPencarian" class="search-box" placeholder="Cari nama barang..." onkeyup="cariMenu()"
             onfocus="aktifkanSearch()">
 
         <div id="semuaMenu">
+
             <div class="kategori-box">
-                <h2 class="judul-kategori">Minuman & Kopi</h2>
+                <h2 class="judul-kategori">Bumbu</h2>
                 <ul class="daftarMenu">
-                    <li>Kopi Hitam - Rp 5.000</li>
-                    <li>Kopi Susu - Rp 7.000</li>
-                    <li>Es Teh Manis - Rp 4.000</li>
+                    <li>Asem Besar - Rp 2.000</li>
+                    <li>Asem Kecil - Rp 500</li>
+                    <li>Bumbu Aida & BuMami - Rp 4.000</li>
+                    <li>Bumbu - Rp 1.000</li>
+                    <li>Bumbu Sinti - Rp 7.500</li>
+                    <li>Bumbu Tumpeng - Rp 5.000</li>
+                    <li class="item-bumbu-extra disembunyikan">Bumbu Tabur Indofood - Rp 6.000</li>
+                    <li class="item-bumbu-extra disembunyikan">Bumbu Tabur Kecil (All rasa) - Rp 3.500</li>
+                    <li class="item-bumbu-extra disembunyikan">Pecin 50gr - Rp 5.000</li>
+                    <li class="item-bumbu-extra disembunyikan">Pecin kecil (ecer) - Rp 1.000</li>
+                    <li class="item-bumbu-extra disembunyikan">Pecin Kecil (3 buah) - Rp 2.000</li>
+                    <li class="item-bumbu-extra disembunyikan">Racik Bumbu - Rp 2.500</li>
+                    <li class="item-bumbu-extra disembunyikan">Racik Bumbu Special- Rp 8.000</li>
+                    <li class="item-bumbu-extra disembunyikan">Royco & Masako Ayam/Sapi 94gr - Rp 6.000</li>
+                    <li class="item-bumbu-extra disembunyikan">Royco & Masako Ayam/Sapi (ecer 3 buah) - Rp 2.000</li>
+                    <li class="item-bumbu-extra disembunyikan">Royco & Masako Ayam/Sapi (ecer 1 buah) - Rp 1.000</li>
+                    <li class="item-bumbu-extra disembunyikan">Tepung Serbaguna (semua merk) - Rp 4.000</li>
+                    <li class="item-bumbu-extra disembunyikan">Kacang Suuk 1/4kg - Rp 12.500</li>
+                    <li class="item-bumbu-extra disembunyikan">Kacang Suuk 1ons - Rp 5.000</li>
+                    <li class="item-bumbu-extra disembunyikan">Muncang 1/4kg - Rp 8.000</li>
+
+                    <li class="btn-tampil-banyak" onclick="tampilkanLebih(this, 'item-bumbu-extra')">Tampilkan lebih
+                        lanjut</li>
                 </ul>
             </div>
 
             <div class="kategori-box">
-                <h2 class="judul-kategori">Cemilan</h2>
+                <h2 class="judul-kategori">Frozen Food</h2>
                 <ul class="daftarMenu">
-                    <li>Indomie Telur - Rp 10.000</li>
-                    <li>Indomie Goreng Sosis - Rp 12.000</li>
-                    <li>Nasi Goreng Spesial - Rp 15.000</li>
+                    <li>Bakso Alam /bks - Rp 15.000</li>
+                    <li>Bakso Berekele (ecer isi 10) - Rp 1.500</li>
+                    <li>Bakso Berekele (ecer isi 20) - Rp 1.000</li>
+                    <li>Bakso Berekele /bks - Rp 15.000</li>
+                    <li>Bakso Mawar /bks - Rp 6.000</li>
+                    <li>Bakso Rudal (ecer) - Rp 7.000</li>
+
+                    <li class="item-frozen-extra disembunyikan">Bakso Semar (ecer) - Rp 1.500</li>
+                    <li class="item-frozen-extra disembunyikan">Basreng /bks - Rp 7.000</li>
+                    <li class="item-frozen-extra disembunyikan">Cuanki /bks - Rp 10.000</li>
+                    <li class="item-frozen-extra disembunyikan">Nugget Champ - Rp 24.000</li>
+                    <li class="item-frozen-extra disembunyikan">Nugget Salam - Rp 15.000</li>
+                    <li class="item-frozen-extra disembunyikan">Siomay Gurilem /bks - Rp 6.000</li>
+                    <li class="item-frozen-extra disembunyikan">Siomay Kering Kecil /bks - Rp 8.000</li>
+                    <li class="item-frozen-extra disembunyikan">Siomay Lidah /bks - Rp 10.000</li>
+                    <li class="item-frozen-extra disembunyikan">Sosis Basis Sapi /bks - Rp 23.000</li>
+                    <li class="item-frozen-extra disembunyikan">Sosis Basis Sapi (ecer) - Rp 1.000</li>
+                    <li class="item-frozen-extra disembunyikan">Sosis Isi 3 (Merah) - Rp 7.000</li>
+                    <li class="item-frozen-extra disembunyikan">Sosis Isi 3 Champ - Rp 6.000</li>
+                    <li class="item-frozen-extra disembunyikan">Tahu Baso /bks - Rp 15.000</li>
+                    <li class="item-frozen-extra disembunyikan">Tahu Kering (besar) - Rp 5.000</li>
+                    <li class="item-frozen-extra disembunyikan">Tahu Kering (kecil) - Rp 2.000</li>
+
+                    <li class="btn-tampil-banyak" onclick="tampilkanLebih(this, 'item-frozen-extra')">Tampilkan lebih
+                        lanjut</li>
                 </ul>
             </div>
 
             <div class="kategori-box">
                 <h2 class="judul-kategori">Sayuran</h2>
                 <ul class="daftarMenu">
-                    <li>Kerupuk Kaleng - Rp 2.000</li>
-                    <li>Kacang Goreng - Rp 3.000</li>
-                    <li>Sayur Sop - Rp 8.000</li>
+                    <li>Bawang Bombay /Kg - Rp 50.000</li>
+                    <li>Bawang Merah /Kg - Rp 50.000</li>
+                    <li>Bawang Putih /Kg - Rp 50.000</li>
+                    <li>Buncis /Kg - Rp 20.000</li>
+                    <li>Cabai Gendot /Kg - Rp 50.000</li>
+                    <li>Cabai Hijau /Kg - Rp 40.000</li>
+
+                    <li class="item-sayuran-extra disembunyikan">Cabai Kriting Hijau /Kg - Rp 50.000</li>
+                    <li class="item-sayuran-extra disembunyikan">Cabai Kriting Hijau /Kg - Rp 60.000</li>
+                    <li class="item-sayuran-extra disembunyikan">Cabai Merah /Kg - Rp 70.000</li>
+                    <li class="item-sayuran-extra disembunyikan">Cengek /Kg - Rp 70.000</li>
+                    <li class="item-sayuran-extra disembunyikan">Jagung 1/2Kg - Rp 8.000</li>
+                    <li class="item-sayuran-extra disembunyikan">Jamur - Rp 7.000</li>
+                    <li class="item-sayuran-extra disembunyikan">Jengkol 1/4Kg - Rp 18.000</li>
+                    <li class="item-sayuran-extra disembunyikan">Kacang Merah 1/4Kg - Rp 9.000</li>
+                    <li class="item-sayuran-extra disembunyikan">Kacang Panjang /Kg - Rp 20.000</li>
+                    <li class="item-sayuran-extra disembunyikan">Kentang /Kg - Rp 20.000</li>
+                    <li class="item-sayuran-extra disembunyikan">Kiciwis - Rp 4.500</li>
+                    <li class="item-sayuran-extra disembunyikan">Kol /Kg - Rp 12.000</li>
+                    <li class="item-sayuran-extra disembunyikan">Lember - Rp 6.000</li>
+                    <li class="item-sayuran-extra disembunyikan">Leunca 1/4Kg - Rp 5.000</li>
+                    <li class="item-sayuran-extra disembunyikan">Pakcoy - Rp 5.000</li>
+                    <li class="item-sayuran-extra disembunyikan">Paket Sayur SOP & Asem - Rp 3.500</li>
+                    <li class="item-sayuran-extra disembunyikan">Paria 1/2Kg - Rp 9.000</li>
+                    <li class="item-sayuran-extra disembunyikan">Pecay (Sawi Putih) /Kg - Rp 12.000</li>
+                    <li class="item-sayuran-extra disembunyikan">Terong Hijau 1/4Kg - Rp 4.000</li>
+                    <li class="item-sayuran-extra disembunyikan">Terong Ungu 1/2Kg - Rp 6.000</li>
+                    <li class="item-sayuran-extra disembunyikan">Toge - Rp 3.000</li>
+                    <li class="item-sayuran-extra disembunyikan">Wortel /Kg - Rp 18.000</li>
+
+                    <li class="btn-tampil-banyak" onclick="tampilkanLebih(this, 'item-sayuran-extra')">Tampilkan lebih
+                        lanjut</li>
                 </ul>
             </div>
+
             <div class="kategori-box">
-                <h2 class="judul-kategori">Lauk Pauk</h2>
+                <h2 class="judul-kategori">Hewani</h2>
                 <ul class="daftarMenu">
-                    <li>Kerupuk Kaleng - Rp 2.000</li>
-                    <li>Kacang Goreng - Rp 3.000</li>
-                    <li>Sayur Sop anjay - Rp 28.000</li>
+                    <li>Asin Cumi /bks - Rp 13.000</li>
+                    <li>Asin Peda Merah /bks - Rp 5.000</li>
+                    <li>Ati Ampela 5psg - Rp 15.000</li>
+                    <li>Ayam (dada 1/4kg) - Rp 14.500</li>
+                    <li>Ayam 1/2kg - Rp 19.000</li>
+                    <li>Ayam 1/4kg - Rp 9.500</li>
+
+                    <li class="item-hewani-extra disembunyikan">Ceker Ayam - Rp 7.000</li>
+                    <li class="item-hewani-extra disembunyikan">Peda Boloco /bks - Rp 3.500</li>
+                    <li class="item-hewani-extra disembunyikan">Pindang Bandeng /bks - Rp 7.000</li>
+                    <li class="item-hewani-extra disembunyikan">Pindang Deles /bks - Rp 6.500</li>
+                    <li class="item-hewani-extra disembunyikan">Pindang Tongkol /bks - Rp 6.500</li>
+                    <li class="item-hewani-extra disembunyikan">Telur 1kg - Rp 36.000</li>
+                    <li class="item-hewani-extra disembunyikan">Usus Ayam 1/2kg - Rp 12.000</li>
+
+                    <li class="btn-tampil-banyak" onclick="tampilkanLebih(this, 'item-hewani-extra')">Tampilkan lebih
+                        lanjut</li>
+                </ul>
+            </div>
+
+            <div class="kategori-box">
+                <h2 class="judul-kategori">Mie (Instant)</h2>
+                <ul class="daftarMenu">
+                    <li>Indomie (Apapun) - Rp 4.000</li>
+                    <li>Indomie (Empal, Kari, Kocok) - Rp 4.500</li>
+                    <li>Indomie Jumbo (Apapun) - Rp 5.000</li>
+                    <li>Kwetiau /bks - Rp 6.000</li>
+                    <li>Mie Basah 1/2kg - Rp 10.000</li>
+                    <li>Mie Gaga - Rp 4.500</li>
+
+                    <li class="item-mie-extra disembunyikan">Mie Sedap (Apapun) - Rp 4.000</li>
+                    <li class="item-mie-extra disembunyikan">Mie Sukses (Apapun) - Rp 5.000</li>
+                    <li class="item-mie-extra disembunyikan">Pop Mie & Sedap - Rp 6.500</li>
+                    <li class="item-mie-extra disembunyikan">Pop Mie & Sedap (Pedas & Goreng) - Rp 8.000</li>
+                    <li class="item-mie-extra disembunyikan">Super Bihun (Kuah) - Rp 6.000</li>
+
+                    <li class="btn-tampil-banyak" onclick="tampilkanLebih(this, 'item-mie-extra')">Tampilkan lebih
+                        lanjut</li>
+                </ul>
+            </div>
+
+            <div class="kategori-box">
+                <h2 class="judul-kategori">Bihun & Soun</h2>
+                <ul class="daftarMenu">
+                    <li>Bihun Filtra - Rp 5.000</li>
+                    <li>Bihun Jagung (Besar) - Rp 9.500</li>
+                    <li>Bihun Jagung (Kecil) - Rp 5.000</li>
+                    <li>Mie Atom Bulan - Rp 8.000</li>
+                    <li>Mie Burung Dara Pipih - Rp 4.500</li>
+                    <li>Mie Cap 3 Ayam (Besar) - Rp 7.000</li>
+
+                    <li class="item-bihun-extra disembunyikan">Mie Cap 3 Ayam (Kecil) - Rp 3.000</li>
+                    <li class="item-bihun-extra disembunyikan">Soun China (RRC) besar - Rp 6.000</li>
+                    <li class="item-bihun-extra disembunyikan">Soun China (RRC) kecil - Rp 3.000</li>
+                    <li class="item-bihun-extra disembunyikan">Soun Kaca - Rp 2.000</li>
+                    <li class="item-bihun-extra disembunyikan">Soun Mangkok - Rp 6.000</li>
+
+                    <li class="btn-tampil-banyak" onclick="tampilkanLebih(this, 'item-bihun-extra')">Tampilkan lebih
+                        lanjut</li>
+                </ul>
+            </div>
+
+            <div class="kategori-box">
+                <h2 class="judul-kategori">Sembako</h2>
+                <ul class="daftarMenu">
+                    <li>Aci 1/4kg - Rp 5.000</li>
+                    <li>Beras 1kg - Rp 17.500</li>
+                    <li>Gula (Eceran 1/4kg) - Rp 6.000</li>
+                    <li>Gula (Gulaku 1kg) - Rp 26.000</li>
+                    <li>Gula Aren 1/4kg - Rp 8.500</li>
+                    <li>Gula Merah 1/4kg - Rp 6.000</li>
+
+                    <li class="item-sembako-extra disembunyikan">Minyak (Bermerek 1 ltr) - Rp 26.000</li>
+                    <li class="item-sembako-extra disembunyikan">Minyak (Eceran 1/4kg) - Rp 7.500</li>
+                    <li class="item-sembako-extra disembunyikan">Tepung (Eceran 1/4kg) - Rp 3.500</li>
+                    <li class="item-sembako-extra disembunyikan">Tepung (Rosebrand 1/4kg) - Rp 5.000</li>
+                    <li class="item-sembako-extra disembunyikan">Tepung (Sagu Tani 1/2kg) - Rp 20.000</li>
+                    <li class="item-sembako-extra disembunyikan">Tepung (Tapioka 1/2kg) - Rp 14.000</li>
+
+                    <li class="btn-tampil-banyak" onclick="tampilkanLebih(this, 'item-sembako-extra')">Tampilkan lebih
+                        lanjut</li>
+                </ul>
+            </div>
+
+            <div class="kategori-box">
+                <h2 class="judul-kategori">Kerupuk & pasta</h2>
+                <ul class="daftarMenu">
+                    <li>Kerupuk Bawang M/Belang 2ons- Rp 6.000</li>
+                    <li>Kerupuk Mie 1/4kg - Rp 8.000</li>
+                    <li>Kerupuk Rafael 1/4kg - Rp 8.000</li>
+                    <li>Kerupuk Sumber Sari M/P - Rp 8.500</li>
+                    <li>Kerupuk Udang P&K 1bks - Rp 20.000</li>
+                    <li>Macaroni Hitam 1/4kg - Rp 6.500</li>
+
+                    <li class="item-kerupuk-extra disembunyikan">Macaroni Seblak 1/4kg - Rp 6.500</li>
+                    <li class="item-kerupuk-extra disembunyikan">Macaroni Sedani 1/4kg - Rp 8.000</li>
+                    <li class="item-kerupuk-extra disembunyikan">Spageti 1/4kg - Rp 7.500</li>
+
+                    <li class="btn-tampil-banyak" onclick="tampilkanLebih(this, 'item-kerupuk-extra')">Tampilkan lebih
+                        lanjut</li>
                 </ul>
             </div>
         </div>
@@ -218,6 +403,13 @@
         function cariMenu() {
             let input = document.getElementById("inputPencarian").value.toLowerCase();
 
+            //Penanda supaya item yang ilang tetep muncul kalau dicari
+            if (input !== "") {
+                document.body.classList.add("sedang-ngetik-search");
+            } else {
+                document.body.classList.remove("sedang-ngetik-search");
+            }
+
             let kumpulanKategori = document.getElementsByClassName("kategori-box");
             for (let i = 0; i < kumpulanKategori.length; i++) {
                 let kategoriBox = kumpulanKategori[i];
@@ -226,6 +418,17 @@
                 let adaYangCocok = false;
 
                 for (let j = 0; j < listMenu.length; j++) {
+
+                    //Ilangin tombol "Tampilkan lebih lanjut" selama user ngetik pencarian
+                    if (listMenu[j].classList.contains("btn-tampil-banyak")) {
+                        if (input !== "") {
+                            listMenu[j].style.display = "none";
+                        } else {
+                            listMenu[j].style.display = "";
+                        }
+                        continue;
+                    }
+
                     let teksMenu = listMenu[j].textContent.toLowerCase();
 
                     if (teksMenu.includes(input)) {
@@ -252,6 +455,28 @@
             document.body.classList.remove("mode-search");
             document.getElementById("inputPencarian").value = "";
             cariMenu();
+        }
+
+        //Fungsi munculin list ekstra
+        function tampilkanLebih(tombol, namaClass) {
+            let items = document.getElementsByClassName(namaClass);
+
+            let posisiSembunyi = items[0].classList.contains('disembunyikan');
+
+            for (let i = 0; i < items.length; i++) {
+                if (posisiSembunyi) {
+                    items[i].classList.remove('disembunyikan');
+                } else {
+                    items[i].classList.add('disembunyikan');
+                }
+            }
+
+            // Ubah teks di tombolnya
+            if (posisiSembunyi) {
+                tombol.innerHTML = "Tampilkan lebih sedikit";
+            } else {
+                tombol.innerHTML = "Tampilkan lebih lanjut";
+            }
         }
     </script>
 
