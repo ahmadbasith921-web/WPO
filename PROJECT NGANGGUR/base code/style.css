@@ -1,308 +1,152 @@
-/* 60% WARNA NETRAL (BACKGROUND UTAMA) */
-body {
-    text-align: center;
-    font-family: serif;
-    background-color: #E1F2FE;
+let keranjang = [];
 
-    color: #1155B0;
-    margin: 0;
-    padding: 20px;
+function cariMenu() {
+    let input = document.getElementById("inputPencarian").value.toLowerCase();
+
+    //Penanda supaya item yang ilang tetep muncul kalau dicari
+    if (input !== "") {
+        document.body.classList.add("sedang-ngetik-search");
+    } else {
+        document.body.classList.remove("sedang-ngetik-search");
+    }
+
+    let kumpulanKategori = document.getElementsByClassName("kategori-box");
+    for (let i = 0; i < kumpulanKategori.length; i++) {
+        let kategoriBox = kumpulanKategori[i];
+        let listMenu = kategoriBox.getElementsByTagName("li");
+
+        let adaYangCocok = false;
+
+        for (let j = 0; j < listMenu.length; j++) {
+
+            //Ilangin tombol "Tampilkan lebih lanjut" selama user ngetik pencarian
+            if (listMenu[j].classList.contains("btn-tampil-banyak")) {
+                if (input !== "") {
+                    listMenu[j].style.display = "none";
+                } else {
+                    listMenu[j].style.display = "";
+                }
+                continue;
+            }
+
+            let teksMenu = listMenu[j].textContent.toLowerCase();
+
+            if (teksMenu.includes(input)) {
+                listMenu[j].classList.remove("hilang");
+                adaYangCocok = true;
+            } else {
+                listMenu[j].classList.add("hilang");
+            }
+        }
+
+        if (adaYangCocok === true) {
+            kategoriBox.style.display = "";
+        } else {
+            kategoriBox.style.display = "none";
+        }
+    }
 }
 
-h1 {
-    margin-bottom: 0px;
-    transition: opacity 0.3s;
+function sinkronSearchNavbar() {
+    let ketikaNavbar = document.getElementById("pencarianNavbar").value;
+
+    document.getElementById("inputPencarian").value = ketikaNavbar;
+    cariMenu();
 }
 
-p.deskripsi {
-    margin-top: 5px;
-    margin-bottom: 30px;
-    transition: opacity 0.3s;
+function aktifkanSearch() {
+    document.body.classList.add("mode-search");
 }
 
-/* 30% WARNA SEKUNDER (KOTAK & STRUKTUR) */
-.search-box {
-    padding: 12px;
-    width: 80%;
-    max-width: 400px;
-    font-size: 16px;
-    border-radius: 8px;
-    background-color: #92D0FA;
-
-    color: #1155B0;
-    border: 2px solid #49A9F6;
-    margin-bottom: 20px;
-    outline: none;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+function tutupSearch() {
+    document.body.classList.remove("mode-search");
+    document.getElementById("inputPencarian").value = "";
+    cariMenu();
 }
 
-.search-box::placeholder {
-    color: #1155B0;
-    opacity: 0.7;
+//Fungsi munculin list ekstra
+function tampilkanLebih(tombol, namaClass) {
+    let items = document.getElementsByClassName(namaClass);
+
+    let posisiSembunyi = items[0].classList.contains('disembunyikan');
+
+    for (let i = 0; i < items.length; i++) {
+        if (posisiSembunyi) {
+            items[i].classList.remove('disembunyikan');
+        } else {
+            items[i].classList.add('disembunyikan');
+        }
+    }
+
+    // Ubah teks di tombolnya
+    if (posisiSembunyi) {
+        tombol.innerHTML = "Tampilkan lebih sedikit";
+    } else {
+        tombol.innerHTML = "Tampilkan lebih lanjut";
+    }
 }
 
-#semuaMenu {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
+function tambahKeKeranjang(namaBarang, hargaBarang) {
+    keranjang.push({ nama: namaBarang, harga: hargaBarang });
+    perbaruiTampilanKeranjang();
 }
 
-.kategori-box {
-    flex: 1;
-    min-width: 250px;
-    background-color: #92D0FA;
-    /* Warna Sekunder (30%) */
-    padding: 15px;
-    border-radius: 10px;
-    border: 2px solid #49A9F6;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+function hapusBarang(index) {
+    keranjang.splice(index, 1);
+    perbaruiTampilanKeranjang();
 }
 
-.judul-kategori {
-    margin-top: 0;
-    font-size: 20px;
-    background-color: #49A9F6;
-    /* Warna Sekunder Agak Gelap */
-    color: white;
-    display: inline-block;
-    padding: 5px 15px;
-    border-radius: 5px;
+function perbaruiTampilanKeranjang() {
+    let wadahUl = document.getElementById("daftarKeranjang");
+    wadahUl.innerHTML = "";
+
+    let totalBelanja = 0;
+
+    for (let i = 0; i < keranjang.length; i++) {
+        wadahUl.innerHTML += "<li>" + keranjang[i].nama + " - Rp " + keranjang[i].harga + " <button class='btn-hapus' onclick='hapusBarang(" + i + ") '>X</button></li>";
+
+        totalBelanja += keranjang[i].harga
+    }
+
+    document.getElementById("totalBelanja").textContent = totalBelanja;
 }
 
-.daftarMenu {
-    list-style-type: none;
-    padding: 0;
-    margin: 0;
+//Belom di add ke GitHub//
+function BukaTutupKeranjang() {
+    let kotak = document.getElementById("kotakPopUpKeranjang");
+
+    if (kotak.style.display === "none" || kotak.style.display === "") {
+        kotak.style.display = "block";
+    } else {
+        kotak.style.display = "none";
+    }
 }
 
-.daftarMenu li {
-    background-color: #E1F2FE;
-    /* Biar barangnya menonjol dari kotak sekunder */
-    margin-bottom: 10px;
-    padding: 10px;
-    border-radius: 4px;
-    font-size: 16px;
-    border: 1px solid #49A9F6;
-    cursor: pointer;
-    /* Biar kursor jadi tangan pas mau milih barang */
-    opacity: 1;
-    max-height: 50px;
-    overflow: hidden;
-    transition: all 0.4s ease-in-out;
-    transform: scale(1);
+function resetKeranjang() {
+    keranjang = [];
+    perbaruiTampilanKeranjang();
 }
 
-.daftarMenu li:hover {
-    background-color: #49A9F6;
-    color: white;
+//navbar scroll//
+let kolomNavbar = document.getElementById("pencarianNavbar");
+let navbar = document.getElementById("navbar");
+
+function aturNavbar() {
+    let posisiScroll = document.body.scrollTop || document.documentElement.scrollTop;
+
+    let modeFokus = (document.activeElement === kolomNavbar);
+
+    if (posisiScroll > 50 || modeFokus) {
+        navbar.style.top = "0px";
+    } else {
+        navbar.style.top = "-100px";
+    }
 }
 
-.daftarMenu li.hilang {
-    opacity: 0;
-    max-height: 0;
-    padding-top: 0;
-    padding-bottom: 0;
-    margin-bottom: 0;
-    border-color: transparent;
-    transform: scale(0.8);
-}
+window.onscroll = function () {
+    aturNavbar();
+};
 
-/* OVERLAY & MODE SEARCH */
-.overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(17, 85, 176, 0.6);
-    /* Transparan pakai warna gelap palet */
-    backdrop-filter: blur(8px);
-    z-index: 10;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.5s ease, visibility 0.5s ease;
-}
+kolomNavbar.addEventListener("focus", aturNavbar);
 
-.area-utama {
-    position: relative;
-    z-index: 20;
-    padding: 20px;
-    border-radius: 15px;
-    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-body.mode-search .overlay {
-    opacity: 1;
-    visibility: visible;
-}
-
-body.mode-search .area-utama {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 90%;
-    max-height: 90vh;
-    overflow-y: auto;
-    background-color: #E1F2FE;
-    border: 3px solid #1155B0;
-    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6);
-}
-
-body.mode-search h1,
-body.mode-search p.deskripsi {
-    opacity: 0;
-    height: 0;
-    overflow: hidden;
-    margin: 0;
-}
-
-/* 10% WARNA AKSEN (TOMBOL INTERAKTIF) */
-.btn-tutup {
-    opacity: 0;
-    visibility: hidden;
-    background-color: #1155B0;
-    /* Aksen 10% */
-    color: white;
-    border: none;
-    padding: 8px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-bottom: 20px;
-    font-weight: bold;
-    transition: opacity 0.3s ease;
-}
-
-.btn-tutup:hover {
-    background-color: #2080D8;
-}
-
-body.mode-search .btn-tutup {
-    opacity: 1;
-    visibility: visible;
-}
-
-.disembunyikan {
-    display: none;
-}
-
-body.sedang-ngetik-search .disembunyikan {
-    display: block;
-}
-
-.btn-tampil-banyak {
-    cursor: pointer;
-    font-weight: bold;
-    background-color: #2080D8 !important;
-    /* Aksen 10% */
-    color: white !important;
-    border: 2px dashed #1155B0 !important;
-}
-
-.btn-tampil-banyak:hover {
-    background-color: #1155B0 !important;
-}
-
-/* SISTEM KERANJANG (TOMBOL & POP UP) */
-#tombolKeranjang {
-    position: fixed;
-    bottom: 25px;
-    /* Turunkan sedikit biar pas di pojok */
-    right: 25px;
-    z-index: 100;
-    background-color: #1155B0;
-    /* Aksen paling gelap biar mencolok */
-    color: white;
-    border: none;
-    padding: 15px 25px;
-    font-size: 16px;
-    font-weight: bold;
-    border-radius: 30px;
-    /* Bikin bentuknya mirip pil/kapsul */
-    cursor: pointer;
-    box-shadow: 0px 4px 12px rgba(17, 85, 176, 0.4);
-    /* Bayangan warna biru */
-    transition: transform 0.2s, background-color 0.2s;
-}
-
-#tombolKeranjang:hover {
-    background-color: #2080D8;
-    transform: scale(1.05);
-    /* Membesar sedikit saat disentuh */
-}
-
-/* Persiapan Kotak Pop-up Keranjang (Untuk Tahap JS) */
-#kotakPopUpKeranjang {
-    position: fixed;
-    bottom: 80px;
-    /* Muncul di atas tombol keranjang */
-    right: 25px;
-    z-index: 99;
-    background-color: #E1F2FE;
-    border: 2px solid #1155B0;
-    color: #1155B0;
-    border-radius: 15px;
-    padding: 20px;
-    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
-    width: 300px;
-    max-height: 60vh;
-    overflow-y: auto;
-
-    display: none;
-    /* Ingat, ini disembunyikan dulu sampai JS memanggilnya */
-}
-
-/* Gaya khusus untuk tombol hapus di dalam keranjang nanti */
-.btn-hapus {
-    background-color: #1155B0;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    padding: 2px 8px;
-    cursor: pointer;
-    float: right;
-    font-weight: bold;
-}
-
-.btn-hapus:hover {
-    background-color: red;
-}
-
-#daftarKeranjang {
-    list-style-type: none;
-    padding: 0;
-    margin: 15px 0;
-}
-
-#daftarKeranjang li {
-    background-color: #E1F2FE;
-    border: 1px solid #49A9F6;
-    margin-bottom: 8px;
-    padding: 10px 15px;
-    border-radius: 8px;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    color: #1155B0;
-    font-size: 15px;
-}
-
-#btnKosongkanKeranjang {
-    width: 100%;
-    padding: 10px;
-    background-color: #d9534f;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 10px;
-    transition: 0.2s;
-}
-
-#btnKosongkanKeranjang:hover {
-    background-color: #c9302c;
-}
+kolomNavbar.addEventListener("blur", aturNavbar);
