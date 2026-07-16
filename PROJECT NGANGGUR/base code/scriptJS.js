@@ -101,3 +101,8 @@ function BukaTutupKeranjang() {
         kotak.style.display = "none";
     }
 }
+
+function resetKeranjang() {
+    keranjang = [];
+    perbaruiTampilanKeranjang();
+}
