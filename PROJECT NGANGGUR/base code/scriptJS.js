@@ -81,17 +81,30 @@ function tampilkanLebih(tombol, namaClass) {
 
 function tambahKeKeranjang(namaBarang, hargaBarang) {
     keranjang.push({ nama: namaBarang, harga: hargaBarang });
-    console.log(keranjang);
-    let wadahUl = document.getElementById("daftarKeranjang");
-    wadahUl.innerHTML = "";
-    let totalBelanja = 0;
-    for (let i = 0; i < keranjang.length; i++) {
-        wadahUl.innerHTML += "<li>" + keranjang[i].nama + " - Rp " + keranjang[i].harga + "</li>";
-        totalBelanja += keranjang[i].harga;
-    }
-    document.getElementById("totalBelanja").innerHTML = totalBelanja;
+    perbaruiTampilanKeranjang();
 }
 
+function hapusBarang(index) {
+    keranjang.splice(index, 1);
+    perbaruiTampilanKeranjang();
+}
+
+function perbaruiTampilanKeranjang() {
+    let wadahUl = document.getElementById("daftarKeranjang");
+    wadahUl.innerHTML = "";
+
+    let totalBelanja = 0;
+
+    for (let i = 0; i < keranjang.length; i++) {
+        wadahUl.innerHTML += "<li>" + keranjang[i].nama + " - Rp " + keranjang[i].harga + " <button class='btn-hapus' onclick='hapusBarang(" + i + ") '>X</button></li>";
+
+        totalBelanja += keranjang[i].harga
+    }
+
+    document.getElementById("totalBelanja").textContent = totalBelanja;
+}
+
+//Belom di add ke GitHub//
 function BukaTutupKeranjang() {
     let kotak = document.getElementById("kotakPopUpKeranjang");
 
