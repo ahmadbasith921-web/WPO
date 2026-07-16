@@ -208,9 +208,11 @@ body.sedang-ngetik-search .disembunyikan {
 #tombolKeranjang {
     position: fixed;
     bottom: 25px;
+    /* Turunkan sedikit biar pas di pojok */
     right: 25px;
     z-index: 100;
     background-color: #1155B0;
+    /* Aksen paling gelap biar mencolok */
     color: white;
     border: none;
     padding: 15px 25px;
@@ -227,8 +229,10 @@ body.sedang-ngetik-search .disembunyikan {
 #tombolKeranjang:hover {
     background-color: #2080D8;
     transform: scale(1.05);
+    /* Membesar sedikit saat disentuh */
 }
 
+/* Persiapan Kotak Pop-up Keranjang (Untuk Tahap JS) */
 #kotakPopUpKeranjang {
     position: fixed;
     bottom: 80px;
@@ -246,8 +250,10 @@ body.sedang-ngetik-search .disembunyikan {
     overflow-y: auto;
 
     display: none;
+    /* Ingat, ini disembunyikan dulu sampai JS memanggilnya */
 }
 
+/* Gaya khusus untuk tombol hapus di dalam keranjang nanti */
 .btn-hapus {
     background-color: #1155B0;
     color: white;
