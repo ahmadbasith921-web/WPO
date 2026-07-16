@@ -10,10 +10,16 @@
 <body>
 
     <div class="overlay" onclick="tutupSearch()"></div>
+    <!-- Navbar -->
+    <div id="navbar">
+        <img src="NAVBARLOGO.png" class="logo-navbar" alt="Logo">
+        <input type="text" id="pencarianNavbar" oninput="sinkronSearchNavbar()"
+            placeholder="Cari sesuatu ada disini....">
+    </div>
 
     <div class="area-utama">
-        <h1>LIST HARGA WARUNG</h1>
-        <p class="deskripsi">Berikut adalah daftar harga barang yang tersedia di Warung.</p>
+        <img src="LOGO.png" class="logo-utama" alt="Logo Warung" width="100" height="100">
+        <p class="deskripsi">Selamat berbelanja!</p>
 
         <button class="btn-tutup" onclick="tutupSearch()">Tekan Tombol Ini Untuk Keluar (X)</button>
         <br>
@@ -333,7 +339,7 @@
             <ul id="daftarKeranjang"> </ul>
             <h3>Total: Rp <span id="totalBelanja">0</span></h3>
 
-            <button id="btnKosongkanKeranjang" onclick="resetKeranjang()">Kosongkan Keranjang</button>
+            <button id="btnResetKeranjang" onclick="resetKeranjang()">Kosongkan Keranjang</button>
         </div>
     </div>
     <button id="tombolKeranjang" onclick="BukaTutupKeranjang()">Keranjang</button>
