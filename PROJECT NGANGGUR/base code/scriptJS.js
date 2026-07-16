@@ -91,3 +91,13 @@ function tambahKeKeranjang(namaBarang, hargaBarang) {
     }
     document.getElementById("totalBelanja").innerHTML = totalBelanja;
 }
+
+function BukaTutupKeranjang() {
+    let kotak = document.getElementById("kotakPopUpKeranjang");
+
+    if (kotak.style.display === "none" || kotak.style.display === "") {
+        kotak.style.display = "block";
+    } else {
+        kotak.style.display = "none";
+    }
+}
